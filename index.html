@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; font-src 'self'; script-src 'self'; connect-src https://formspree.io; form-action https://formspree.io; base-uri 'self'; object-src 'none'">
+  <title>SyncShelf – Sync supplier stock to your Shopify store automatically</title>
+  <meta name="description" content="SyncShelf syncs stock levels from your supplier's CSV file or Google Sheet into your Shopify store on a schedule. Stop overselling and stop copy-pasting. Join the waitlist.">
+  <meta name="theme-color" content="#0B2A22">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="canonical" href="SITE_URL_HERE/">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="SyncShelf">
+  <meta property="og:title" content="SyncShelf – Your supplier's stock. Your store. Always in sync.">
+  <meta property="og:description" content="Automatic stock sync from supplier CSV files and Google Sheets into Shopify. Join the waitlist.">
+  <meta property="og:url" content="SITE_URL_HERE/">
+  <meta property="og:image" content="SITE_URL_HERE/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="SyncShelf logo with the headline: Your supplier's stock. Your store. Always in sync.">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="preload" href="assets/fonts/manrope-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script src="assets/js/main.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="#top" aria-label="SyncShelf – back to top">
+        <svg class="logo-mark" viewBox="0 0 48 48" aria-hidden="true" focusable="false">
+          <defs><linearGradient id="ss-grad-h" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4ADE80"/><stop offset="1" stop-color="#15803D"/></linearGradient></defs>
+          <g fill="none" stroke="url(#ss-grad-h)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M29 24H21C14.5 24 10.5 20 10.5 15.5S14.5 7 21 7H35"/><path d="m30.5 2.5 4.5 4.5-4.5 4.5"/>
+            <path d="M19 24h8c6.5 0 10.5 4 10.5 8.5S33.5 41 27 41H13"/><path d="m17.5 45.5-4.5-4.5 4.5-4.5"/>
+          </g>
+        </svg>
+        <span class="logo-word">Sync<span class="accent">Shelf</span></span>
+      </a>
+      <nav aria-label="Main">
+        <ul class="nav-list">
+          <li class="nav-hide-sm"><a href="#how">How it works</a></li>
+          <li class="nav-hide-sm"><a href="#benefits">Benefits</a></li>
+          <li class="nav-hide-sm"><a href="#faq">FAQ</a></li>
+          <li><a class="btn btn-small" href="#waitlist">Join the waitlist</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- 1. HERO -->
+    <section class="hero" id="top" aria-labelledby="hero-title">
+      <div class="container hero-grid">
+        <div class="hero-copy fade-in">
+          <p class="badge-works">Works with Shopify</p>
+          <h1 id="hero-title">Your supplier's stock. Your store. Always in sync.</h1>
+          <p class="lead">SyncShelf reads your supplier's stock feed – a CSV file or a Google Sheet – and updates inventory levels in your Shopify store automatically, on a schedule you choose.</p>
+          <div class="hero-ctas">
+            <a class="btn btn-primary" href="#waitlist">Join the waitlist</a>
+            <a class="btn btn-ghost" href="#how">See how it works</a>
+          </div>
+          <p class="hand hand-hero">Less copy-paste. More selling.</p>
+        </div>
+
+        <div class="phone-wrap fade-in" role="img" aria-label="Phone mockup of the SyncShelf app showing: Stock synced in 2 seconds, with a confirmation checkmark and a list of recent sync activity.">
+          <div class="phone" aria-hidden="true">
+            <div class="phone-notch"></div>
+            <div class="phone-status"><span>9:41</span><span class="phone-icons"><i></i><i></i><i></i></span></div>
+            <div class="phone-top">
+              <svg class="phone-logo" viewBox="0 0 48 48" focusable="false">
+                <defs><linearGradient id="ss-grad-p" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#86EFAC"/><stop offset="1" stop-color="#22C55E"/></linearGradient></defs>
+                <g fill="none" stroke="url(#ss-grad-p)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M29 24H21C14.5 24 10.5 20 10.5 15.5S14.5 7 21 7H35"/><path d="m30.5 2.5 4.5 4.5-4.5 4.5"/>
+                  <path d="M19 24h8c6.5 0 10.5 4 10.5 8.5S33.5 41 27 41H13"/><path d="m17.5 45.5-4.5-4.5 4.5-4.5"/>
+                </g>
+              </svg>
+              <span>Sync<span class="accent">Shelf</span></span>
+            </div>
+            <div class="phone-card">
+              <div class="phone-check">
+                <svg viewBox="0 0 24 24" focusable="false"><path d="m5 12.5 4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </div>
+              <p class="phone-title">Stock synced</p>
+              <p class="phone-sub">in 2 seconds</p>
+              <svg class="phone-spark" viewBox="0 0 200 44" preserveAspectRatio="none" focusable="false"><path d="M2 34 C 25 34, 30 14, 52 18 S 80 38, 104 26 S 140 6, 160 16 S 186 22, 198 8" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>
+              <div class="phone-btn">View changes</div>
+            </div>
+            <div class="phone-feed">
+              <div><b></b>supplier-feed.csv<span>just now</span></div>
+              <div><b></b>Next sync scheduled<span>in 1 h</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. PROBLEM -->
+    <section class="section" aria-labelledby="problem-title">
+      <div class="container">
+        <div class="panel panel-dark fade-in">
+          <p class="eyebrow eyebrow-light">The problem</p>
+          <h2 id="problem-title">Copy-pasting stock levels leads to overselling.</h2>
+          <p class="panel-lead">If you dropship or resell, your supplier's stock changes all the time. Updating it by hand means downloading a list, finding each product and typing in new numbers – and by the time you're done, it's already out of date.</p>
+          <ul class="problem-grid" role="list">
+            <li class="problem-item">
+              <span class="icon-badge icon-badge-dark" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M3 4h2.5l2.2 10.5h10.6L20.5 7H7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="9.5" cy="19" r="1.6" fill="currentColor"/><circle cx="17" cy="19" r="1.6" fill="currentColor"/></svg>
+              </span>
+              <h3>Orders you can't fulfil</h3>
+              <p>Customers buy items your supplier no longer has – and you're left cancelling, refunding and apologising.</p>
+            </li>
+            <li class="problem-item">
+              <span class="icon-badge icon-badge-dark" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7v5l3.5 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+              </span>
+              <h3>Hours of busywork</h3>
+              <p>Checking spreadsheets and editing quantities product by product eats time you could spend growing your store.</p>
+            </li>
+            <li class="problem-item">
+              <span class="icon-badge icon-badge-dark" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M12 3.5 21.5 20h-19Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M12 10v4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="17.2" r="1.2" fill="currentColor"/></svg>
+              </span>
+              <h3>Easy mistakes</h3>
+              <p>One typo or a skipped row, and your store shows the wrong stock until someone notices.</p>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. HOW IT WORKS -->
+    <section class="section" id="how" aria-labelledby="how-title">
+      <div class="container">
+        <div class="section-head fade-in">
+          <p class="eyebrow">How it works</p>
+          <h2 id="how-title">Set it up once. Let it sync.</h2>
+        </div>
+        <ol class="steps" role="list">
+          <li class="step card fade-in">
+            <span class="step-num" aria-hidden="true">1</span>
+            <h3>Add your supplier feed</h3>
+            <p>Paste the link to your supplier's CSV file, upload one, or connect a Google Sheet.</p>
+          </li>
+          <li class="step card fade-in">
+            <span class="step-num" aria-hidden="true">2</span>
+            <h3>Map your products</h3>
+            <p>Match the supplier's columns and SKUs to the products and variants in your Shopify store.</p>
+          </li>
+          <li class="step card fade-in">
+            <span class="step-num" aria-hidden="true">3</span>
+            <h3>Auto-sync on a schedule</h3>
+            <p>Pick how often to sync. SyncShelf updates your inventory levels automatically – no manual work.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- 4. BENEFITS -->
+    <section class="section section-tint" id="benefits" aria-labelledby="benefits-title">
+      <div class="container">
+        <div class="section-head fade-in">
+          <p class="eyebrow">Benefits</p>
+          <h2 id="benefits-title">Accurate stock without the spreadsheet grind.</h2>
+        </div>
+        <ul class="benefits" role="list">
+          <li class="benefit card fade-in">
+            <span class="icon-badge" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 4.6 3.4 8 8 9 4.6-1 8-4.4 8-9V6Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="m8.5 12 2.5 2.5 4.5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+            <h3>No more overselling</h3>
+            <p>When your supplier runs out, your store reflects it at the next sync – so customers only buy what you can actually ship.</p>
+          </li>
+          <li class="benefit card fade-in">
+            <span class="icon-badge" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M13 2.5 5 13.5h6l-1 8 8-11h-6Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+            </span>
+            <h3>Saves hours every week</h3>
+            <p>Stop downloading files and typing numbers. Once your feed is mapped, updates happen in the background.</p>
+          </li>
+          <li class="benefit card fade-in">
+            <span class="icon-badge" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M4 9h16M4 15h16M10 3v18" stroke="currentColor" stroke-width="2"/></svg>
+            </span>
+            <h3>Works with CSV &amp; Google Sheets</h3>
+            <p>Use the stock list your supplier already sends you – a CSV file or a Google Sheet. No special integration needed on their side.</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 5. WAITLIST -->
+    <section class="section" id="waitlist" aria-labelledby="wl-title">
+      <div class="container">
+        <div class="panel panel-dark signup fade-in">
+          <div class="signup-copy">
+            <p class="eyebrow eyebrow-light">Waitlist</p>
+            <h2 id="wl-title">Get early access to SyncShelf.</h2>
+            <p>SyncShelf is in development. Join the waitlist and we'll email you when it's ready to try. Tell us which supplier you work with, and we'll make sure their feed format is supported.</p>
+            <p class="hand hand-light">More time for your business.</p>
+          </div>
+
+          <div class="signup-forms">
+            <form class="signup-form" action="FORMSPREE_ENDPOINT_HERE" method="POST" novalidate data-ajax-form>
+              <input type="hidden" name="_subject" value="New SyncShelf waitlist signup">
+              <input type="hidden" name="source" value="syncshelf-landing">
+              <div class="hp" aria-hidden="true">
+                <label for="wl-website">Leave this field empty</label>
+                <input id="wl-website" type="text" name="_gotcha" tabindex="-1" autocomplete="off">
+              </div>
+              <div class="field">
+                <label for="wl-email">Email</label>
+                <input id="wl-email" type="email" name="email" autocomplete="email" placeholder="you@yourstore.com" required aria-describedby="wl-email-error wl-privacy">
+                <p class="field-error" id="wl-email-error"></p>
+              </div>
+              <div class="field">
+                <label for="wl-supplier">Which supplier/wholesaler do you use? <span class="optional">(optional)</span></label>
+                <input id="wl-supplier" type="text" name="supplier" maxlength="200" placeholder="e.g. the name of your wholesaler" aria-describedby="wl-supplier-error">
+                <p class="field-error" id="wl-supplier-error"></p>
+              </div>
+              <button class="btn btn-primary btn-block" type="submit">Join the waitlist</button>
+              <p class="form-fine" id="wl-privacy">We only use your details to contact you about SyncShelf. Unsubscribe anytime. See our <a href="privacy.html">Privacy Policy</a>.</p>
+              <div class="form-status" role="status" aria-live="polite"></div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. FAQ -->
+    <section class="section" id="faq" aria-labelledby="faq-title">
+      <div class="container container-narrow">
+        <div class="section-head fade-in">
+          <p class="eyebrow">FAQ</p>
+          <h2 id="faq-title">Frequently asked questions</h2>
+        </div>
+        <div class="faq fade-in">
+          <details>
+            <summary>Can I use SyncShelf today?</summary>
+            <p>Not yet. SyncShelf is in development. Join the waitlist and we'll email you as soon as you can try it.</p>
+          </details>
+          <details>
+            <summary>Which feed formats are supported?</summary>
+            <p>We're starting with CSV files (via a link or upload) and Google Sheets. If your supplier sends stock data in another format, mention it in the waitlist form – it helps us decide what to support next.</p>
+          </details>
+          <details>
+            <summary>Will SyncShelf change my products or prices?</summary>
+            <p>No. SyncShelf is focused on one job: keeping inventory quantities in sync. It doesn't create, delete or re-price your products.</p>
+          </details>
+          <details>
+            <summary>Is SyncShelf made by Shopify?</summary>
+            <p>No. SyncShelf is an independent app built to work with Shopify stores. It is not affiliated with or endorsed by Shopify.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <a class="logo logo-light" href="#top" aria-label="SyncShelf – back to top">
+        <svg class="logo-mark" viewBox="0 0 48 48" aria-hidden="true" focusable="false">
+          <defs><linearGradient id="ss-grad-f" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#86EFAC"/><stop offset="1" stop-color="#22C55E"/></linearGradient></defs>
+          <g fill="none" stroke="url(#ss-grad-f)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M29 24H21C14.5 24 10.5 20 10.5 15.5S14.5 7 21 7H35"/><path d="m30.5 2.5 4.5 4.5-4.5 4.5"/>
+            <path d="M19 24h8c6.5 0 10.5 4 10.5 8.5S33.5 41 27 41H13"/><path d="m17.5 45.5-4.5-4.5 4.5-4.5"/>
+          </g>
+        </svg>
+        <span class="logo-word">Sync<span class="accent">Shelf</span></span>
+      </a>
+      <nav aria-label="Legal">
+        <ul class="footer-links">
+          <li><a href="impressum.html">Impressum</a></li>
+          <li><a href="privacy.html">Privacy Policy</a></li>
+        </ul>
+      </nav>
+      <p class="footer-copy">© <span data-year>2026</span> SyncShelf. Shopify is a trademark of Shopify Inc. SyncShelf is not affiliated with Shopify.</p>
+    </div>
+  </footer>
+</body>
+</html>
