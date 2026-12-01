@@ -1,0 +1,193 @@
+/* Landing page script – vanilla JS, no dependencies, no tracking. */
+(function () {
+  "use strict";
+
+  document.documentElement.classList.add("js");
+
+  document.addEventListener("DOMContentLoaded", function () {
+    setYear();
+    initFadeIn();
+    initForms();
+    initCalculator();
+  });
+
+  /* ---------- Footer year ---------- */
+  function setYear() {
+    var els = document.querySelectorAll("[data-year]");
+    for (var i = 0; i < els.length; i++) els[i].textContent = String(new Date().getFullYear());
+  }
+
+  /* ---------- Scroll fade-in (respects prefers-reduced-motion) ---------- */
+  function initFadeIn() {
+    var items = document.querySelectorAll(".fade-in");
+    var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduce || !("IntersectionObserver" in window)) {
+      for (var i = 0; i < items.length; i++) items[i].classList.add("is-visible");
+      return;
+    }
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("is-visible");
+          io.unobserve(entry.target);
+        }
+      });
+    }, { rootMargin: "0px 0px -8% 0px", threshold: 0.08 });
+    for (var j = 0; j < items.length; j++) io.observe(items[j]);
+  }
+
+  /* ---------- Forms → Formspree via fetch (no page reload) ---------- */
+  var EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+
+  function initForms() {
+    var forms = document.querySelectorAll("form[data-ajax-form]");
+    for (var i = 0; i < forms.length; i++) bindForm(forms[i]);
+  }
+
+  function bindForm(form) {
+    var status = form.querySelector(".form-status");
+    var button = form.querySelector('button[type="submit"]');
+    var buttonLabel = button ? button.textContent : "";
+
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      setStatus(status, "", "");
+
+      if (!validate(form)) return;
+
+      var endpoint = form.getAttribute("action") || "";
+      if (endpoint.indexOf("https://formspree.io/") !== 0) {
+        setStatus(status, "error", "This form isn't connected yet. Please try again later.");
+        if (window.console) console.warn("Form endpoint not configured – replace FORMSPREE_ENDPOINT_HERE with your Formspree URL.");
+        return;
+      }
+
+      if (button) { button.disabled = true; button.textContent = "Sending…"; }
+
+      fetch(endpoint, {
+        method: "POST",
+        body: new FormData(form),
+        headers: { Accept: "application/json" }
+      })
+        .then(function (res) {
+          if (res.ok) {
+            form.reset();
+            setStatus(status, "success", form.getAttribute("data-success") || "Thanks! You're on the list. We'll be in touch by email.");
+            return;
+          }
+          return res.json().then(function (data) {
+            var msg = data && data.errors && data.errors.length
+              ? data.errors.map(function (er) { return er.message; }).join(" ")
+              : "Something went wrong. Please try again.";
+            setStatus(status, "error", msg);
+          }, function () {
+            setStatus(status, "error", "Something went wrong. Please try again.");
+          });
+        })
+        .catch(function () {
+          setStatus(status, "error", "Network error. Please check your connection and try again.");
+        })
+        .then(function () {
+          if (button) { button.disabled = false; button.textContent = buttonLabel; }
+        });
+    });
+
+    // Clear field errors while typing
+    form.addEventListener("input", function (e) {
+      var t = e.target;
+      if (t && t.getAttribute("aria-invalid") === "true") showFieldError(t, "");
+    });
+  }
+
+  function validate(form) {
+    var ok = true;
+    var firstBad = null;
+    var fields = form.querySelectorAll("input:not([type=hidden]):not([name=_gotcha]), textarea, select");
+    for (var i = 0; i < fields.length; i++) {
+      var f = fields[i];
+      var v = (f.value || "").trim();
+      var msg = "";
+      if (f.required && !v) {
+        msg = f.type === "email" ? "Please enter your email address." : "This field is required.";
+      } else if (f.type === "email" && v && !EMAIL_RE.test(v)) {
+        msg = "Please enter a valid email address, e.g. name@company.com.";
+      } else if (f.maxLength > 0 && v.length > f.maxLength) {
+        msg = "Please keep this under " + f.maxLength + " characters.";
+      }
+      showFieldError(f, msg);
+      if (msg) { ok = false; if (!firstBad) firstBad = f; }
+    }
+    if (firstBad) firstBad.focus();
+    return ok;
+  }
+
+  function showFieldError(field, msg) {
+    var id = field.id && document.getElementById(field.id + "-error");
+    if (msg) field.setAttribute("aria-invalid", "true");
+    else field.removeAttribute("aria-invalid");
+    if (id) id.textContent = msg;
+  }
+
+  function setStatus(el, type, msg) {
+    if (!el) return;
+    el.classList.remove("is-success", "is-error");
+    if (type) el.classList.add("is-" + type);
+    el.textContent = msg;
+  }
+
+  /* ---------- Revenue-loss calculator (only if present) ---------- */
+  function initCalculator() {
+    var form = document.getElementById("calc-form");
+    if (!form) return;
+
+    var mrr = document.getElementById("mrr");
+    var fail = document.getElementById("fail-rate");
+    var rec = document.getElementById("recovery-rate");
+    var outRisk = document.getElementById("out-risk");
+    var outRec = document.getElementById("out-recovered");
+    var err = document.getElementById("calc-error");
+
+    var fmt = (window.Intl && Intl.NumberFormat)
+      ? new Intl.NumberFormat("en-US", { style: "currency", currency: "USD", maximumFractionDigits: 0 })
+      : { format: function (n) { return "$" + Math.round(n); } };
+
+    function read(input, max) {
+      var raw = String(input.value).trim();
+      if (raw === "") return { ok: false };
+      var n = Number(raw);
+      if (!isFinite(n) || n < 0 || (max != null && n > max)) return { ok: false };
+      return { ok: true, value: n };
+    }
+
+    function update() {
+      var a = read(mrr, null);
+      var b = read(fail, 100);
+      var c = read(rec, 100);
+      mark(mrr, a.ok); mark(fail, b.ok); mark(rec, c.ok);
+
+      if (!a.ok || !b.ok || !c.ok) {
+        var msgs = [];
+        if (!a.ok) msgs.push("MRR must be a number of 0 or more.");
+        if (!b.ok || !c.ok) msgs.push("Rates must be between 0 and 100%.");
+        err.textContent = msgs.join(" ");
+        outRisk.textContent = "–";
+        outRec.textContent = "–";
+        return;
+      }
+      err.textContent = "";
+      var risk = a.value * (b.value / 100);
+      var recovered = risk * (c.value / 100);
+      outRisk.textContent = fmt.format(risk);
+      outRec.textContent = fmt.format(recovered);
+    }
+
+    function mark(input, ok) {
+      if (ok) input.removeAttribute("aria-invalid");
+      else input.setAttribute("aria-invalid", "true");
+    }
+
+    form.addEventListener("input", update);
+    form.addEventListener("submit", function (e) { e.preventDefault(); update(); });
+    update();
+  }
+})();
