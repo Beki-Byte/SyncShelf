@@ -9,7 +9,81 @@
     initFadeIn();
     initForms();
     initCalculator();
+    initSyncDemo();
   });
+
+  /* ---------- Example stock sync (SyncShelf hero table) ---------- */
+  function initSyncDemo() {
+    var box = document.querySelector("[data-sync-demo]");
+    if (!box) return;
+    var button = box.querySelector("[data-sync-button]");
+    var status = box.querySelector("#compare-status");
+    var rows = box.querySelectorAll("tbody tr");
+    var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var synced = false;
+    var busy = false;
+    var original = [];
+
+    for (var i = 0; i < rows.length; i++) {
+      original.push({
+        cls: rows[i].className,
+        store: rows[i].querySelector("[data-store]").textContent,
+        state: rows[i].querySelector("[data-state]").textContent
+      });
+    }
+    var beforeText = status.textContent;
+
+    function sync() {
+      if (busy || synced) return;
+      busy = true;
+      button.disabled = true;
+      status.textContent = "Syncing example…";
+      var step = reduce ? 0 : 450;
+      var changed = 0;
+      for (var i = 0; i < rows.length; i++) {
+        (function (row, delay) {
+          setTimeout(function () {
+            var store = row.querySelector("[data-store]");
+            if (store.textContent !== row.getAttribute("data-feed")) changed++;
+            store.textContent = row.getAttribute("data-feed");
+            row.querySelector("[data-state]").textContent = "synced";
+            row.className = "row-synced";
+          }, delay);
+        })(rows[i], step * (i + 1));
+      }
+      setTimeout(function () {
+        synced = true;
+        busy = false;
+        button.disabled = false;
+        button.textContent = "Reset example";
+        status.textContent = "After sync: all four rows match the supplier. " + changed + " quantities changed.";
+      }, step * (rows.length + 1));
+    }
+
+    function reset() {
+      for (var i = 0; i < rows.length; i++) {
+        rows[i].className = original[i].cls;
+        rows[i].querySelector("[data-store]").textContent = original[i].store;
+        rows[i].querySelector("[data-state]").textContent = original[i].state;
+      }
+      synced = false;
+      button.textContent = "Run example sync";
+      status.textContent = beforeText;
+    }
+
+    button.addEventListener("click", function () { if (synced) reset(); else sync(); });
+
+    // Run once on its own when the table is in view (not with reduced motion).
+    if (!reduce && "IntersectionObserver" in window) {
+      var io = new IntersectionObserver(function (entries) {
+        if (entries[0].isIntersecting) {
+          io.disconnect();
+          setTimeout(sync, 1400);
+        }
+      }, { threshold: 0.6 });
+      io.observe(box);
+    }
+  }
 
   /* ---------- Footer year ---------- */
   function setYear() {
