@@ -123,19 +123,30 @@
     var button = form.querySelector('button[type="submit"]');
     var buttonLabel = button ? button.textContent : "";
 
+    var sending = false;
+    var lastSent = 0;
+    var COOLDOWN_MS = 8000; // blocks double-clicks and rapid repeat submits
+
     form.addEventListener("submit", function (e) {
       e.preventDefault();
+      if (sending) return;
+      if (Date.now() - lastSent < COOLDOWN_MS) {
+        setStatus(status, "error", "Thanks, we already received that. Please wait a moment before sending again.");
+        return;
+      }
       setStatus(status, "", "");
 
       if (!validate(form)) return;
 
+      // Only ever post to a Formspree form URL – never to anything else.
       var endpoint = form.getAttribute("action") || "";
-      if (endpoint.indexOf("https://formspree.io/") !== 0) {
+      if (!/^https:\/\/formspree\.io\/f\/[A-Za-z0-9]+$/.test(endpoint)) {
         setStatus(status, "error", "This form isn't connected yet. Please try again later.");
         if (window.console) console.warn("Form endpoint not configured – replace FORMSPREE_ENDPOINT_HERE with your Formspree URL.");
         return;
       }
 
+      sending = true;
       if (button) { button.disabled = true; button.textContent = "Sending…"; }
 
       fetch(endpoint, {
@@ -145,13 +156,15 @@
       })
         .then(function (res) {
           if (res.ok) {
+            lastSent = Date.now();
             form.reset();
             setStatus(status, "success", form.getAttribute("data-success") || "Thanks! You're on the list. We'll be in touch by email.");
             return;
           }
           return res.json().then(function (data) {
+            // Server text is only ever shown via textContent (never as HTML).
             var msg = data && data.errors && data.errors.length
-              ? data.errors.map(function (er) { return er.message; }).join(" ")
+              ? data.errors.map(function (er) { return String(er.message || ""); }).join(" ").slice(0, 300)
               : "Something went wrong. Please try again.";
             setStatus(status, "error", msg);
           }, function () {
@@ -162,6 +175,7 @@
           setStatus(status, "error", "Network error. Please check your connection and try again.");
         })
         .then(function () {
+          sending = false;
           if (button) { button.disabled = false; button.textContent = buttonLabel; }
         });
     });

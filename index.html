@@ -2,20 +2,21 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; font-src 'self'; script-src 'self'; connect-src https://formspree.io; form-action https://formspree.io; base-uri 'self'; object-src 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; font-src 'self'; script-src 'self'; connect-src https://formspree.io; form-action https://formspree.io; base-uri 'self'; object-src 'none'; frame-src 'none'; worker-src 'none'; manifest-src 'self'; upgrade-insecure-requests">
   <title>SyncShelf – Sync supplier stock to your Shopify store automatically</title>
   <meta name="description" content="SyncShelf syncs stock levels from your supplier's CSV file or Google Sheet into your Shopify store on a schedule. Stop overselling and stop copy-pasting. Join the waitlist.">
   <meta name="theme-color" content="#0B2A22">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="canonical" href="SITE_URL_HERE/">
+  <link rel="canonical" href="https://beki-byte.github.io/SyncShelf/">
 
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="SyncShelf">
   <meta property="og:title" content="SyncShelf – Your supplier's stock. Your store. Always in sync.">
   <meta property="og:description" content="Automatic stock sync from supplier CSV files and Google Sheets into Shopify. Join the waitlist.">
-  <meta property="og:url" content="SITE_URL_HERE/">
-  <meta property="og:image" content="SITE_URL_HERE/og-image.png">
+  <meta property="og:url" content="https://beki-byte.github.io/SyncShelf/">
+  <meta property="og:image" content="https://beki-byte.github.io/SyncShelf/og-image.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="SyncShelf logo with the headline: Your supplier's stock. Your store. Always in sync.">
@@ -54,7 +55,7 @@
     <!-- 1. HERO: the page is the comparison of two stock lists -->
     <section class="hero" id="top" aria-labelledby="hero-title">
       <div class="container">
-        <p class="badge-works">Works with Shopify</p>
+        <p class="badge-works">For Shopify stores</p>
         <h1 id="hero-title" class="fade-in"><span>Your supplier's stock.</span> <span>Your store.</span> <span class="h1-accent">Always in sync.</span></h1>
         <div class="hero-row fade-in">
           <p class="lead">SyncShelf reads your supplier's stock list – a CSV file or a Google Sheet – and updates the quantities in your Shopify store on a schedule you choose.</p>
@@ -79,25 +80,25 @@
               </thead>
               <tbody>
                 <tr class="row-off" data-feed="0">
-                  <th scope="row" class="col-product">Enamel mug 350 ml<code>ENM-350-WH</code></th>
+                  <th scope="row" class="col-product"><span class="p-name">Enamel mug 350 ml</span> <code class="p-sku">ENM-350-WH</code></th>
                   <td class="col-feed">0</td>
                   <td class="col-store" data-store>12</td>
                   <td class="col-state" data-state>will oversell</td>
                 </tr>
                 <tr class="row-ok" data-feed="34">
-                  <th scope="row" class="col-product">Linen tea towel<code>LIN-TT-02</code></th>
+                  <th scope="row" class="col-product"><span class="p-name">Linen tea towel</span> <code class="p-sku">LIN-TT-02</code></th>
                   <td class="col-feed">34</td>
                   <td class="col-store" data-store>34</td>
                   <td class="col-state" data-state>matches</td>
                 </tr>
                 <tr class="row-off" data-feed="6">
-                  <th scope="row" class="col-product">Beeswax wrap set<code>BWX-3PK</code></th>
+                  <th scope="row" class="col-product"><span class="p-name">Beeswax wrap set</span> <code class="p-sku">BWX-3PK</code></th>
                   <td class="col-feed">6</td>
                   <td class="col-store" data-store>18</td>
                   <td class="col-state" data-state>will oversell</td>
                 </tr>
                 <tr class="row-low" data-feed="120">
-                  <th scope="row" class="col-product">Cotton tote, natural<code>CTN-TOTE-N</code></th>
+                  <th scope="row" class="col-product"><span class="p-name">Cotton tote, natural</span> <code class="p-sku">CTN-TOTE-N</code></th>
                   <td class="col-feed">120</td>
                   <td class="col-store" data-store>95</td>
                   <td class="col-state" data-state>shows less than you have</td>
@@ -141,8 +142,8 @@ BWX-3PK,Beeswax wrap set,6</code></pre>
             <h3>Map products</h3>
             <p>Tell SyncShelf which column holds the SKU and which holds the quantity. It matches them to your Shopify products and variants.</p>
             <dl class="mapping" aria-label="Example column mapping">
-              <div><dt><code>sku</code></dt><dd>SKU</dd></div>
-              <div><dt><code>qty</code></dt><dd>Available</dd></div>
+              <div><dt><code>sku</code></dt> <dd>SKU</dd></div>
+              <div><dt><code>qty</code></dt> <dd>Available</dd></div>
             </dl>
           </li>
           <li class="flow-step flow-step-phone fade-in">
@@ -172,8 +173,8 @@ BWX-3PK,Beeswax wrap set,6</code></pre>
                   <div class="phone-btn">View changes</div>
                 </div>
                 <div class="phone-feed">
-                  <div><b></b>3 quantities changed<span>now</span></div>
-                  <div><b></b>Next sync<span>scheduled</span></div>
+                  <div><b></b>3 quantities changed <span>now</span></div>
+                  <div><b></b>Next sync <span>scheduled</span></div>
                 </div>
               </div>
             </div>
@@ -188,7 +189,7 @@ BWX-3PK,Beeswax wrap set,6</code></pre>
         <h2 id="benefits-title" class="visually-hidden">Benefits</h2>
         <ul class="ledger" role="list">
           <li class="fade-in">
-            <p class="ledger-big">No overselling</p>
+            <p class="ledger-big">Prevent overselling</p>
             <p>When your supplier hits zero, your store follows at the next sync, before a customer can order it.</p>
           </li>
           <li class="fade-in">
@@ -222,7 +223,7 @@ BWX-3PK,Beeswax wrap set,6</code></pre>
             <div class="sheet-row">
               <label for="wl-email">Email</label>
               <div>
-                <input id="wl-email" type="email" name="email" autocomplete="email" placeholder="you@yourstore.com" required aria-describedby="wl-email-error wl-privacy">
+                <input id="wl-email" type="email" name="email" maxlength="254" autocomplete="email" spellcheck="false" placeholder="you@yourstore.com" required aria-describedby="wl-email-error wl-privacy">
                 <p class="field-error" id="wl-email-error"></p>
               </div>
             </div>

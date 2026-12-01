@@ -1,0 +1,14 @@
+# Never commit secrets or local config
+.env
+.env.*
+*.pem
+*.key
+*.p12
+credentials*.json
+secrets*
+# OS / editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+node_modules/
