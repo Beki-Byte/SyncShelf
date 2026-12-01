@@ -113,7 +113,8 @@ ul[role="list"], ol[role="list"] { list-style: none; margin: 0; padding: 0; }
 .stock thead th { font-size: .75rem; text-transform: uppercase; letter-spacing: .06em; font-weight: 800; border-bottom: 1px solid var(--light); }
 .stock tbody tr + tr > * { border-top: 1px solid var(--light); }
 .stock .col-product { font-weight: 700; color: var(--dark); }
-.stock .col-product code { display: block; font-size: .72rem; overflow-wrap: anywhere; font-weight: 500; color: #4B5563; }
+.stock .p-name { display: block; }
+.stock .col-product code { display: block; margin-top: 2px; font-size: .72rem; overflow-wrap: anywhere; font-weight: 500; color: #4B5563; }
 .stock td.col-feed, .stock td.col-store { font-family: var(--font-mono); font-size: 1.1rem; font-weight: 700; text-align: right; width: 1%; white-space: nowrap; font-variant-numeric: tabular-nums; }
 .stock thead .col-feed, .stock thead .col-store { text-align: right; }
 /* supplier column = the raw feed: dark */
@@ -173,7 +174,7 @@ ul[role="list"], ol[role="list"] { list-style: none; margin: 0; padding: 0; }
 .phone-feed { margin: 12px 10px 0; display: grid; gap: 7px; }
 .phone-feed div { display: flex; align-items: center; gap: 8px; padding: 8px 11px; border-radius: 11px; background: #F0F5F2; color: var(--charcoal); font-size: .7rem; font-weight: 700; }
 .phone-feed b { width: 8px; height: 8px; border-radius: 50%; background: var(--green); flex: none; }
-.phone-feed span { margin-left: auto; color: #4B5563; font-weight: 500; }
+.phone-feed span { margin-left: auto; padding-left: 6px; white-space: nowrap; color: #4B5563; font-weight: 500; }
 
 /* Benefits: ledger lines */
 .ledger { border-top: 2px solid var(--dark); }
